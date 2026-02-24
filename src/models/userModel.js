@@ -31,6 +31,7 @@ const userSchema = new mongoose.Schema({
 })
 
 
-const User = mongoose.models.users || mongoose.model("User", userSchema);
+// check for existing model to avoid overwriting during hot reloads
+const User = mongoose.models.User || mongoose.model("User", userSchema);
 
 export default User;
