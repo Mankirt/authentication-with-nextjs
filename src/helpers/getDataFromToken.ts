@@ -6,7 +6,9 @@ export const getDataFromToken = (request: NextRequest) => {
         const token = request.cookies.get("token")?.value || "";
 
         const decoded: any = jwt.verify(token, process.env.TOKEN_SECRET!);
-        return decoded._id;
+        console.log("Decoded token data:", decoded);
+        console.log(decoded.id);
+        return decoded.id;
     } catch (error: any) {
         throw new Error(error.message);
     }
